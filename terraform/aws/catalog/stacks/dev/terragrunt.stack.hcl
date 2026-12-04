@@ -26,7 +26,7 @@
 # Phase 1 — Network & DNS
 # -----------------------------------------------------------------------------
 unit "vpc-network" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/vpc-network?ref=unit/aws/vpc-network-v0.1.11-v1"
+  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/vpc-network?ref=REPLACE_ME_BRANCH"
   path   = "vpc-network"
 
   no_dot_terragrunt_stack = true
@@ -40,6 +40,7 @@ unit "vpc-network" {
     { vpc_cidr_prefix = values.vpc_cidr_prefix },
     try(values.single_nat_gateway, null) != null ? { single_nat_gateway = values.single_nat_gateway } : {},
     try(values.custom_interface_vpc_endpoints, null) != null ? { custom_interface_vpc_endpoints = values.custom_interface_vpc_endpoints } : {},
+    try(values.interface_vpc_endpoints, null) != null ? { interface_vpc_endpoints = values.interface_vpc_endpoints } : {},
   )
 }
 
@@ -71,7 +72,7 @@ unit "acm" {
 # Phase 2 — Data layer
 # -----------------------------------------------------------------------------
 unit "database" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/database?ref=unit/aws/database-v0.1.6-v1"
+  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/database?ref=REPLACE_ME_BRANCH"
   path   = "database"
 
   no_dot_terragrunt_stack = true
@@ -86,11 +87,13 @@ unit "database" {
     try(values.database_backup_window, null) != null ? { backup_window = values.database_backup_window } : {},
     try(values.database_maintenance_window, null) != null ? { maintenance_window = values.database_maintenance_window } : {},
     try(values.database_performance_insights_retention_period, null) != null ? { performance_insights_retention_period = values.database_performance_insights_retention_period } : {},
+    try(values.global_datastores_enabled, null) != null ? { global_datastores_enabled = values.global_datastores_enabled } : {},
+    try(values.deletion_protection_enabled, null) != null ? { deletion_protection_enabled = values.deletion_protection_enabled } : {},
   )
 }
 
 unit "elasticache" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/elasticache?ref=unit/aws/elasticache-v0.1.5-v1"
+  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/elasticache?ref=REPLACE_ME_BRANCH"
   path   = "elasticache"
 
   no_dot_terragrunt_stack = true
@@ -106,6 +109,8 @@ unit "elasticache" {
     try(values.elasticache_snapshot_retention_limit, null) != null ? { snapshot_retention_limit = values.elasticache_snapshot_retention_limit } : {},
     try(values.elasticache_snapshot_window, null) != null ? { snapshot_window = values.elasticache_snapshot_window } : {},
     try(values.elasticache_maintenance_window, null) != null ? { maintenance_window = values.elasticache_maintenance_window } : {},
+    try(values.global_datastores_enabled, null) != null ? { global_datastores_enabled = values.global_datastores_enabled } : {},
+    try(values.deletion_protection_enabled, null) != null ? { deletion_protection_enabled = values.deletion_protection_enabled } : {},
   )
 }
 
@@ -149,13 +154,13 @@ unit "efs" {
 # }
 
 unit "locker" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/locker?ref=unit/aws/locker-v0.2.9-v1"
+  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/locker?ref=REPLACE_ME_BRANCH"
   path   = "locker"
 
   no_dot_terragrunt_stack = true
 
   values = merge(
-    { ami_id = values.ami_id },
+    { ami_id = try(values.locker_ami_id, values.ami_id) },
     try(values.db_engine_version, null) != null ? { engine_version = values.db_engine_version } : {},
     try(values.locker_instance_type, null) != null ? { instance_type = values.locker_instance_type } : {},
     try(values.locker_backup_retention_period, null) != null ? { backup_retention_period = values.locker_backup_retention_period } : {},
@@ -164,6 +169,8 @@ unit "locker" {
     try(values.locker_log_retention_days, null) != null ? { log_retention_days = values.locker_log_retention_days } : {},
     try(values.locker_backup_window, null) != null ? { backup_window = values.locker_backup_window } : {},
     try(values.locker_maintenance_window, null) != null ? { maintenance_window = values.locker_maintenance_window } : {},
+    try(values.global_datastores_enabled, null) != null ? { global_datastores_enabled = values.global_datastores_enabled } : {},
+    try(values.deletion_protection_enabled, null) != null ? { deletion_protection_enabled = values.deletion_protection_enabled } : {},
     try(values.wazuh_manager_addr, null) != null ? { wazuh_manager_addr = values.wazuh_manager_addr } : {},
     try(values.wazuh_worker_addr, null) != null ? { wazuh_worker_addr = values.wazuh_worker_addr } : {},
     try(values.wazuh_group, null) != null ? { wazuh_group = values.wazuh_group } : {},
@@ -182,7 +189,7 @@ unit "squid-proxy" {
   no_dot_terragrunt_stack = true
 
   values = merge(
-    { ami_id = values.ami_id },
+    { ami_id = try(values.squid_ami_id, values.ami_id) },
     try(values.squid_instance_type, null) != null ? { instance_type = values.squid_instance_type } : {},
     try(values.squid_min_size, null) != null ? { min_size = values.squid_min_size } : {},
     try(values.squid_max_size, null) != null ? { max_size = values.squid_max_size } : {},
@@ -206,14 +213,14 @@ unit "squid-proxy" {
 }
 
 unit "envoy-proxy" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/envoy-proxy?ref=unit/aws/envoy-proxy-v0.3.8-v1"
+  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/envoy-proxy?ref=REPLACE_ME_BRANCH"
   path   = "envoy-proxy"
 
   no_dot_terragrunt_stack = true
 
   values = merge(
     {
-      ami_id                = values.ami_id
+      ami_id                = try(values.envoy_ami_id, values.ami_id)
       virtual_hosts_domains = values.virtual_hosts_domains
     },
     try(values.envoy_instance_type, null) != null ? { instance_type = values.envoy_instance_type } : {},
@@ -256,7 +263,7 @@ unit "jump-host" {
   no_dot_terragrunt_stack = true
 
   values = merge(
-    { ami_id = values.ami_id },
+    { ami_id = try(values.jump_host_ami_id, values.ami_id) },
     try(values.jump_host_instance_type, null) != null ? { instance_type = values.jump_host_instance_type } : {},
     try(values.jump_host_root_volume_size, null) != null ? { root_volume_size = values.jump_host_root_volume_size } : {},
     try(values.jump_host_root_volume_type, null) != null ? { root_volume_type = values.jump_host_root_volume_type } : {},
@@ -548,10 +555,20 @@ unit "security-rules" {
 
   no_dot_terragrunt_stack = true
 
-  values = {
-    # No vpc_id -> local.has_vpc_network = true -> reads the created vpc-network unit.
-    # Every enable_* toggle is left at its catalog default (true) for full parity;
-    # only the internal-only, not-yet-modeled components stay off by default:
-    #   enable_encryption_service, enable_auth_proxy, enable_wazuh_endpoints
-  }
+  # Every enable_* toggle defaults to true inside the unit. Set enable_<name> = false in the
+  # stack values for each unit you do not deploy, otherwise this unit waits on its outputs.
+  values = merge(
+    {},
+    try(values.enable_efs, null) != null ? { enable_efs = values.enable_efs } : {},
+    try(values.enable_squid_proxy, null) != null ? { enable_squid_proxy = values.enable_squid_proxy } : {},
+    try(values.enable_jump_host, null) != null ? { enable_jump_host = values.enable_jump_host } : {},
+    try(values.enable_locker, null) != null ? { enable_locker = values.enable_locker } : {},
+    try(values.enable_istio, null) != null ? { enable_istio = values.enable_istio } : {},
+    try(values.enable_envoy_proxy, null) != null ? { enable_envoy_proxy = values.enable_envoy_proxy } : {},
+    try(values.enable_kafka, null) != null ? { enable_kafka = values.enable_kafka } : {},
+    try(values.enable_grafana, null) != null ? { enable_grafana = values.enable_grafana } : {},
+    try(values.enable_utils_load_balancer, null) != null ? { enable_utils_load_balancer = values.enable_utils_load_balancer } : {},
+    try(values.enable_loki, null) != null ? { enable_loki = values.enable_loki } : {},
+    try(values.enable_ratelimiter, null) != null ? { enable_ratelimiter = values.enable_ratelimiter } : {},
+  )
 }

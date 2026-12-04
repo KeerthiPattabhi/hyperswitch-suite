@@ -124,27 +124,29 @@ inputs = {
     "dynamodb"
   ]
 
-  interface_vpc_endpoints = [
-    "ec2",
-    "ecr_api",
-    "ecr_dkr",
-    "logs",
-    "secretsmanager",
-    "ssm",
-    "ssmmessages",
-    "sts",
-    "ec2messages",
-    "kms",
-    "elasticloadbalancing",
-    "autoscaling",
-    "monitoring",
-    "lambda",
-    "sns",
-    "sqs",
-    "eks",
-    "execute_api",
-    "efs"
-  ]
+  # Default list is unchanged; override with interface_vpc_endpoints in the stack values
+  # to drop endpoints you do not need (each costs roughly $7-8/month per AZ).
+  interface_vpc_endpoints = try(values.interface_vpc_endpoints, [
+      "ec2",
+      "ecr_api",
+      "ecr_dkr",
+      "logs",
+      "secretsmanager",
+      "ssm",
+      "ssmmessages",
+      "sts",
+      "ec2messages",
+      "kms",
+      "elasticloadbalancing",
+      "autoscaling",
+      "monitoring",
+      "lambda",
+      "sns",
+      "sqs",
+      "eks",
+      "execute_api",
+      "efs"
+  ])
 
   custom_interface_vpc_endpoints = try(values.custom_interface_vpc_endpoints, null)
 

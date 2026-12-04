@@ -19,7 +19,7 @@
 # =============================================================================
 
 stack "dev" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/stacks/dev?ref=stack/aws/catalog-v0.1.0"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/stacks/dev?ref=dev-initial"
   path   = "dev/eu-central-1"
 
   no_dot_terragrunt_stack = true
@@ -29,30 +29,33 @@ stack "dev" {
     region       = "eu-central-1"
     region_code  = "euc1"
     project_name = "hyperswitch"
-    account_id   = "000000000000" # REPLACE_ME
+    account_id   = "254243063876" # REPLACE_ME
     state_bucket = "hyperswitch-tfstate-dev"
 
     # Networking
     vpc_cidr_prefix = "10.10"
 
     # DNS / TLS
-    base_domain = "dev.example.com" # REPLACE_ME
+    base_domain = "dev.paynorama.com" # REPLACE_ME
 
     # Access
-    admin_role_arn     = "arn:aws:iam::000000000000:role/REPLACE_ME" # REPLACE_ME
+    admin_role_arn     = "arn:aws:iam::254243063876:role/aws-reserved/sso.amazonaws.com/eu-west-1/AWSReservedSSO_AdministratorAccess_d3f9885629a5c61f" # REPLACE_ME
     admin_access_cidrs = []
 
-    # Proxies / bastion — shared AMI placeholder; use a real per-role AMI id.
-    ami_id = "ami-REPLACE_ME"
+    # One image per role, built with the Packer templates (AMIs are regional).
+    envoy_ami_id     = "ami-REPLACE_ME"
+    squid_ami_id     = "ami-REPLACE_ME"
+    locker_ami_id    = "ami-REPLACE_ME"
+    jump_host_ami_id = "ami-REPLACE_ME"
 
     # Envoy ingress domains: map of virtual-host-group => [domains]
     virtual_hosts_domains = {
-      api = ["api.dev.example.com"] # REPLACE_ME
+      api = ["api.dev.paynorama.com"] # REPLACE_ME
     }
 
     # Istio host domains (map keys are arbitrary; module reads the values)
     istio_host_domains = {
-      dev = "istio.internal.staging.euc1.dev.example.com" # REPLACE_ME
+      dev = "istio.internal.staging.euc1.dev.paynorama.com" # REPLACE_ME
     }
 
     # Sizing

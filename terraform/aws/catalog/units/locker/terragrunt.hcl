@@ -100,9 +100,9 @@ inputs = {
     engine_lifecycle_support = "open-source-rds-extended-support"
 
     # Enable global cluster
-    create_global_cluster          = !try(values.is_passive, false)
-    global_deletion_protection     = !try(values.is_passive, false)
-    use_existing_as_global_primary = !try(values.is_passive, false)
+    create_global_cluster          = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
+    global_deletion_protection     = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
+    use_existing_as_global_primary = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
 
     # Read Replica Configuration
     global_cluster_identifier     = try(values.is_passive, false) ? dependency.locker-primary.outputs.db_global_cluster_id : null
@@ -116,7 +116,9 @@ inputs = {
       enable_key_rotation = true
     }
 
-    # master_username          = "postgres"
+    # AWS generates and stores the master password in Secrets Manager.
+    master_username             = try(values.master_username, "postgres")
+    manage_master_user_password = try(values.manage_master_user_password, true)
     # master_password                  = "<redacted>"
     # Alternatively, fetch the master password from an existing AWS Secrets Manager secret
     # (requires locker module with database-v0.1.7 or later):
@@ -146,7 +148,7 @@ inputs = {
     skip_final_snapshot                   = true
     copy_tags_to_snapshot                 = true
     storage_encrypted                     = true
-    deletion_protection                   = true
+    deletion_protection                   = try(values.deletion_protection_enabled, true)
     snapshot_identifier                   = null
     kms_key_id                            = null
     apply_immediately                     = true
@@ -235,9 +237,9 @@ inputs = {
 
     # Global Replication Configuration (secondary region joins the primary
     # locker's global datastore, same pattern as database_config above)
-    create_global_replication_group = !try(values.is_passive, false)
+    create_global_replication_group = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
     global_replication_group_id     = try(values.is_passive, false) ? dependency.locker-primary.outputs.elasticache_global_replication_group_id : try(values.cache_global_replication_group_id, null)
-    global_deletion_protection      = true
+    global_deletion_protection      = try(values.deletion_protection_enabled, true)
     is_secondary_region             = try(values.is_passive, false)
     use_existing_as_global_primary  = false
     source_replication_group_id     = null

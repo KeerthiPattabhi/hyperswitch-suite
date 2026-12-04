@@ -51,6 +51,15 @@ aws s3 cp s3://${BUCKET_NAME}/envoy/envoy.yaml /home/ubuntu/envoy.yaml
 cp /home/ubuntu/envoy.yaml /etc/envoy/envoy-config-template.yaml
 chmod ug+rw /etc/envoy/envoy-config-template.yaml
 sudo chown envoy:envoy /etc/envoy/envoy-config-template.yaml
+# Self-signed certificate and envoy.yaml for images without Juspay's private init script.
+# The ALB does not validate this certificate; browsers only see the ACM certificate.
+mkdir -p /etc/envoy/ssl
+openssl req -x509 -nodes -newkey rsa:2048 -days 3650 \
+  -keyout /etc/envoy/ssl/nopass.key -out /etc/envoy/ssl/cert.crt \
+  -subj "/CN=${REGION}.{{cn-base-domain}}"
+chown -R envoy:envoy /etc/envoy/ssl
+chmod 600 /etc/envoy/ssl/nopass.key
+cp /etc/envoy/envoy-config-template.yaml /etc/envoy/envoy.yaml
 sudo chown envoy:envoy /etc/envoy/envoy.yaml
 
 mkdir -p /etc/envoy/lua
@@ -62,6 +71,8 @@ sudo chown envoy:envoy /etc/envoy/lua/auth.lua
 sudo chown envoy:envoy /etc/envoy/lua/no-auth.lua
 
 sudo systemctl restart envoy.service
+# Start on reboot too (the custom image does not enable the unit itself).
+sudo systemctl enable envoy.service
 
 echo "The config has been Changed Please Verify"
 

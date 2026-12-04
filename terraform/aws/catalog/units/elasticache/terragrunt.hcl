@@ -109,9 +109,10 @@ inputs = {
   existing_security_group_ids = []
 
   # Global Replication Configuration (secondary region)
-  create_global_replication_group = !try(values.is_passive, false)
+  # Global datastores do not support t-class nodes; disable for small dev nodes.
+  create_global_replication_group = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
   global_replication_group_id     = try(values.is_passive, false) ? dependency.elasticache_primary.outputs.global_replication_group_id : try(values.global_replication_group_id, "${include.root.locals.environment.short}-${include.root.locals.project_name}-global")
-  global_deletion_protection      = true
+  global_deletion_protection      = try(values.deletion_protection_enabled, true)
   is_secondary_region             = try(values.is_passive, false)
   use_existing_as_global_primary  = false
   source_replication_group_id     = null

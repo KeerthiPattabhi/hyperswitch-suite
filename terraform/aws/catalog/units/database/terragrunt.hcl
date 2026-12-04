@@ -69,9 +69,11 @@ inputs = {
   apply_immediately = true
 
   # Enable global cluster
-  create_global_cluster          = !try(values.is_passive, false)
-  global_deletion_protection     = !try(values.is_passive, false)
-  use_existing_as_global_primary = !try(values.is_passive, false)
+  # Aurora Global Database needs memory-optimized instance classes (not t3/t4g).
+  # Set global_datastores_enabled = false in the stack values for small dev instances.
+  create_global_cluster          = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
+  global_deletion_protection     = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
+  use_existing_as_global_primary = try(values.global_datastores_enabled, true) && !try(values.is_passive, false)
 
   # Read Replica Configuration - replicates from ap-south-1
   global_cluster_identifier     = try(values.is_passive, false) ? dependency.primary_database.outputs.global_cluster_id : null
@@ -122,7 +124,7 @@ inputs = {
   copy_tags_to_snapshot        = false
 
   storage_encrypted        = true
-  deletion_protection      = true
+  deletion_protection      = try(values.deletion_protection_enabled, true)
   delete_automated_backups = true
 
   enabled_cloudwatch_logs_exports       = ["postgresql"]
