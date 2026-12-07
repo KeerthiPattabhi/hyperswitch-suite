@@ -56,9 +56,9 @@ inputs = {
   # (manage_master_user_password = true), or fetch it from an existing AWS Secrets
   # Manager secret via master_password_secretsmanager_secret_id (optionally with
   # master_password_secretsmanager_secret_key when the secret is a JSON object)
-  master_username                           = try(values.master_username, null)
+  master_username                           = try(values.master_username, "postgres")
   master_password                           = try(values.master_password, null)
-  manage_master_user_password               = try(values.manage_master_user_password, null)
+  manage_master_user_password               = try(values.manage_master_user_password, true)
   master_password_secretsmanager_secret_id  = try(values.master_password_secretsmanager_secret_id, null)
   master_password_secretsmanager_secret_key = try(values.master_password_secretsmanager_secret_key, null)
   engine                                    = "aurora-postgresql"

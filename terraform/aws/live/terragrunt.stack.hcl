@@ -40,7 +40,7 @@ stack "dev" {
 
     # Access
     admin_role_arn     = "arn:aws:iam::254243063876:role/aws-reserved/sso.amazonaws.com/eu-west-1/AWSReservedSSO_AdministratorAccess_d3f9885629a5c61f" # REPLACE_ME
-    admin_access_cidrs = []
+    admin_access_cidrs = ["49.37.132.102/32"]
 
     # One image per role, built with the Packer templates (AMIs are regional).
     envoy_ami_id     = "ami-0945b7e964d0f2517"
@@ -61,6 +61,8 @@ stack "dev" {
     # Sizing
     db_instance_class            = "db.r5.large"
     db_engine_version            = "17.9"
+    global_datastores_enabled    = false
+    deletion_protection_enabled  = false
     cache_node_type              = "cache.m6g.large"
     eks_version                  = "1.35"
     eks_instance_types           = ["t3.xlarge"]
