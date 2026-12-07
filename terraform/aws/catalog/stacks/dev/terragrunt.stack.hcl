@@ -26,7 +26,7 @@
 # Phase 1 — Network & DNS
 # -----------------------------------------------------------------------------
 unit "vpc-network" {
-  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/vpc-network?ref=REPLACE_ME_BRANCH"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/vpc-network?ref=dev-initial"
   path   = "vpc-network"
 
   no_dot_terragrunt_stack = true
@@ -72,7 +72,7 @@ unit "acm" {
 # Phase 2 — Data layer
 # -----------------------------------------------------------------------------
 unit "database" {
-  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/database?ref=REPLACE_ME_BRANCH"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/database?ref=dev-initial"
   path   = "database"
 
   no_dot_terragrunt_stack = true
@@ -93,7 +93,7 @@ unit "database" {
 }
 
 unit "elasticache" {
-  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/elasticache?ref=REPLACE_ME_BRANCH"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/elasticache?ref=dev-initial"
   path   = "elasticache"
 
   no_dot_terragrunt_stack = true
@@ -154,7 +154,7 @@ unit "efs" {
 # }
 
 unit "locker" {
-  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/locker?ref=REPLACE_ME_BRANCH"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/locker?ref=dev-initial"
   path   = "locker"
 
   no_dot_terragrunt_stack = true
@@ -213,7 +213,7 @@ unit "squid-proxy" {
 }
 
 unit "envoy-proxy" {
-  source = "git::https://github.com/REPLACE_ME_GITHUB_USER/hyperswitch-suite.git//terraform/aws/catalog/units/envoy-proxy?ref=REPLACE_ME_BRANCH"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/envoy-proxy?ref=dev-initial"
   path   = "envoy-proxy"
 
   no_dot_terragrunt_stack = true
