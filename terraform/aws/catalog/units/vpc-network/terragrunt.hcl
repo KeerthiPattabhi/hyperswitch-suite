@@ -148,7 +148,7 @@ inputs = {
       "efs"
   ])
 
-  custom_interface_vpc_endpoints = try(values.custom_interface_vpc_endpoints, null)
+  custom_interface_vpc_endpoints = try(values.custom_interface_vpc_endpoints, {})
 
   create_vpc_endpoint_security_group = true
   enable_flow_logs                   = try(values.enable_flow_logs, true)
