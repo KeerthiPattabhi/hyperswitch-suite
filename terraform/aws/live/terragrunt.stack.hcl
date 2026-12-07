@@ -30,7 +30,7 @@ stack "dev" {
     region_code  = "euc1"
     project_name = "hyperswitch"
     account_id   = "254243063876" # REPLACE_ME
-    state_bucket = "hyperswitch-tfstate-dev"
+    state_bucket = "paynorama-tfstate-dev"
 
     # Networking
     vpc_cidr_prefix = "10.10"
@@ -43,10 +43,10 @@ stack "dev" {
     admin_access_cidrs = []
 
     # One image per role, built with the Packer templates (AMIs are regional).
-    envoy_ami_id     = "ami-REPLACE_ME"
-    squid_ami_id     = "ami-REPLACE_ME"
-    locker_ami_id    = "ami-REPLACE_ME"
-    jump_host_ami_id = "ami-REPLACE_ME"
+    envoy_ami_id     = "ami-0945b7e964d0f2517"
+    squid_ami_id     = "ami-09d6c6574da9849ba"
+    locker_ami_id    = "ami-0ae718bd6b13fd3ef"
+    jump_host_ami_id = "ami-0d910ef8ba5c7cab9"
 
     # Envoy ingress domains: map of virtual-host-group => [domains]
     virtual_hosts_domains = {
@@ -68,5 +68,15 @@ stack "dev" {
     system_nodes_desired_size    = 1
     generic_compute_desired_size = 2
     generic_compute_min_size     = 1
+
+    envoy_instance_type          = "t3.small"
+    squid_instance_type          = "t3.small"
+    jump_host_instance_type      = "t3.small"
+
+    # Units not deployed in dev. security-rules would otherwise wait on their outputs.
+    enable_kafka       = false
+    enable_grafana     = false
+    enable_loki        = false
+    enable_ratelimiter = false
   }
 }
