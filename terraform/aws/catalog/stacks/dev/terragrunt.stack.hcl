@@ -504,6 +504,8 @@ unit "hyperswitch" {
     try(values.hyperswitch_s3_dashboard_themes_force_destroy, null) != null ? { s3_dashboard_themes_force_destroy = values.hyperswitch_s3_dashboard_themes_force_destroy } : {},
     try(values.hyperswitch_s3_file_uploads_versioning_enabled, null) != null ? { s3_file_uploads_versioning_enabled = values.hyperswitch_s3_file_uploads_versioning_enabled } : {},
     try(values.hyperswitch_s3_file_uploads_force_destroy, null) != null ? { s3_file_uploads_force_destroy = values.hyperswitch_s3_file_uploads_force_destroy } : {},
+    try(values.hyperswitch_s3_dashboard_themes_bucket_name, null) != null ? { s3_dashboard_themes_bucket_name = values.hyperswitch_s3_dashboard_themes_bucket_name } : {},
+    try(values.hyperswitch_s3_file_uploads_bucket_name, null) != null ? { s3_file_uploads_bucket_name = values.hyperswitch_s3_file_uploads_bucket_name } : {},
   )
 }
 

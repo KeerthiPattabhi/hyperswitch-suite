@@ -29,17 +29,17 @@ stack "dev" {
     region       = "eu-central-1"
     region_code  = "euc1"
     project_name = "hyperswitch"
-    account_id   = "254243063876" # REPLACE_ME
+    account_id   = "254243063876" 
     state_bucket = "paynorama-tfstate-dev"
 
     # Networking
     vpc_cidr_prefix = "10.10"
 
     # DNS / TLS
-    base_domain = "dev.paynorama.com" # REPLACE_ME
+    base_domain = "dev.paynorama.com" 
 
     # Access
-    admin_role_arn     = "arn:aws:iam::254243063876:role/aws-reserved/sso.amazonaws.com/eu-west-1/AWSReservedSSO_AdministratorAccess_d3f9885629a5c61f" # REPLACE_ME
+    admin_role_arn     = "arn:aws:iam::254243063876:role/aws-reserved/sso.amazonaws.com/eu-west-1/AWSReservedSSO_AdministratorAccess_d3f9885629a5c61f" 
     admin_access_cidrs = ["49.37.132.102/32"]
 
     # One image per role, built with the Packer templates (AMIs are regional).
@@ -50,12 +50,12 @@ stack "dev" {
 
     # Envoy ingress domains: map of virtual-host-group => [domains]
     virtual_hosts_domains = {
-      api = ["api.dev.paynorama.com"] # REPLACE_ME
+      api = ["api.dev.paynorama.com"] 
     }
 
     # Istio host domains (map keys are arbitrary; module reads the values)
     istio_host_domains = {
-      dev = "istio.internal.staging.euc1.dev.paynorama.com" # REPLACE_ME
+      dev = ["istio.internal.staging.euc1.dev.paynorama.com"] 
     }
 
     # Sizing
@@ -80,5 +80,10 @@ stack "dev" {
     enable_grafana     = false
     enable_loki        = false
     enable_ratelimiter = false
+
+    hyperswitch_s3_dashboard_themes_bucket_name = "paynorama-dev-dashboard-themes"
+    hyperswitch_s3_file_uploads_bucket_name     = "paynorama-dev-file-uploads"
+    hyperswitch_s3_dashboard_themes_force_destroy = true   # optional: lets teardown delete the buckets
+    hyperswitch_s3_file_uploads_force_destroy     = true
   }
 }
