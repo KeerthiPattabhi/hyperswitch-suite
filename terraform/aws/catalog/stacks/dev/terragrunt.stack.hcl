@@ -489,7 +489,7 @@ unit "ratelimiter" {
 }
 
 unit "hyperswitch" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/application-stack/apps/hyperswitch?ref=unit/aws/hyperswitch-v0.1.1-v1"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/application-stack/apps/hyperswitch?ref=dev-initial"
   path   = "application-stack/apps/hyperswitch"
 
   no_dot_terragrunt_stack = true
