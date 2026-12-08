@@ -81,8 +81,6 @@ stack "dev" {
     enable_loki        = false
     enable_ratelimiter = false
 
-    hyperswitch_s3_dashboard_themes_bucket_name = "paynorama-dev-dashboard-themes"
-    hyperswitch_s3_file_uploads_bucket_name     = "paynorama-dev-file-uploads"
     hyperswitch_s3_dashboard_themes_force_destroy = true   # optional: lets teardown delete the buckets
     hyperswitch_s3_file_uploads_force_destroy     = true
   }
