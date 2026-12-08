@@ -83,5 +83,8 @@ stack "dev" {
 
     hyperswitch_s3_dashboard_themes_force_destroy = true   # optional: lets teardown delete the buckets
     hyperswitch_s3_file_uploads_force_destroy     = true
+
+    cluster_autoscaler_use_ecr           = true
+    cluster_autoscaler_enable_image_sync = true   # or leave this one out and push the image yourself
   }
 }

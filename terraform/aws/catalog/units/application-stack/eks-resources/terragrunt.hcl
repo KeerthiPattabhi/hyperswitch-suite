@@ -190,8 +190,7 @@ inputs = {
   cluster_autoscaler_ecr_repository_url = try(values.cluster_autoscaler_ecr_account, null) != null ? "${values.cluster_autoscaler_ecr_account}.dkr.ecr.${include.root.locals.region}.amazonaws.com/cluster-autoscaler" : null
 
   # Enable automatic image sync from public registry to ECR
-  cluster_autoscaler_enable_image_sync = false
-
+  cluster_autoscaler_enable_image_sync = try(values.cluster_autoscaler_enable_image_sync, false)
 
   # ===========================================================================
   # HELM DEPLOYMENT CONFIGURATION

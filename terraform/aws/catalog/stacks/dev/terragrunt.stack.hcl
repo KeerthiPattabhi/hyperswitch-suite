@@ -330,7 +330,7 @@ unit "eks-01" {
 # Phase 5 — Kubernetes resources
 # -----------------------------------------------------------------------------
 unit "eks-resources" {
-  source = "git::https://github.com/juspay/hyperswitch-suite.git//terraform/aws/catalog/units/application-stack/eks-resources?ref=unit/aws/eks-resources-v0.1.3-v1"
+  source = "git::https://github.com/KeerthiPattabhi/hyperswitch-suite.git//terraform/aws/catalog/units/application-stack/eks-resources?ref=dev-initial"
   path   = "application-stack/eks-resources"
 
   no_dot_terragrunt_stack = true
@@ -349,6 +349,8 @@ unit "eks-resources" {
     try(values.cluster_autoscaler_expander, null) != null ? { cluster_autoscaler_expander = values.cluster_autoscaler_expander } : {},
     try(values.cluster_autoscaler_skip_local_storage, null) != null ? { cluster_autoscaler_skip_local_storage = values.cluster_autoscaler_skip_local_storage } : {},
     try(values.cluster_autoscaler_skip_system_pods, null) != null ? { cluster_autoscaler_skip_system_pods = values.cluster_autoscaler_skip_system_pods } : {},
+    try(values.cluster_autoscaler_use_ecr, null) != null ? { cluster_autoscaler_use_ecr = values.cluster_autoscaler_use_ecr } : {},
+    try(values.cluster_autoscaler_enable_image_sync, null) != null ? { cluster_autoscaler_enable_image_sync = values.cluster_autoscaler_enable_image_sync } : {},
   )
 }
 
